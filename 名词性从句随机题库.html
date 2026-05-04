@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>名词性从句练习（随机版）| 高中英语语法专项</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* 避免拖动选中干扰，不影响复制 */
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4fa 0%, #e2e8f0 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Noto Sans', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* 头部 */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            display: inline-block;
+            padding-bottom: 6px;
+            border-bottom: 3px solid #3b82f6;
+        }
+
+        .sub {
+            color: #475569;
+            margin-top: 10px;
+            font-size: 0.95rem;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+        }
+
+        /* 控制栏 */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+            gap: 12px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 48px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .info-badge {
+            background: #eef2ff;
+            padding: 6px 16px;
+            border-radius: 32px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            border: none;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            border: 1px solid #cbd5e1;
+            color: #1e293b;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-outline:hover {
+            background: #f8fafc;
+            border-color: #94a3b8;
+            transform: translateY(-1px);
+        }
+
+        /* 题目卡片列表 */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s;
+            border: 1px solid #e9edf2;
+            overflow: hidden;
+        }
+
+        .card-inner {
+            padding: 1.5rem 1.8rem;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-left: 4px solid #3b82f6;
+            padding-left: 16px;
+        }
+
+        .q-num {
+            background: #eef2ff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 2px 12px;
+            border-radius: 30px;
+            color: #2563eb;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            line-height: 1.45;
+            color: #0f172a;
+            word-break: break-word;
+        }
+
+        .blank-highlight {
+            display: inline-block;
+            background: #fef9c3;
+            padding: 0 4px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: #854d0e;
+            min-width: 60px;
+            text-decoration: underline;
+            text-decoration-style: dotted;
+        }
+
+        .action-area {
+            margin-top: 1.25rem;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .reveal-btn {
+            background: none;
+            border: 1px solid #cbd5e1;
+            padding: 6px 20px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.15s;
+            color: #334155;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .reveal-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .answer-box {
+            margin-top: 1rem;
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 1rem 1.2rem;
+            border-left: 4px solid #10b981;
+            display: none;
+            animation: fadeSlide 0.2s ease-out;
+        }
+
+        .answer-box.show {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-title {
+            font-weight: 700;
+            color: #0f3b2c;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .answer-text {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-weight: 600;
+            background: #e6f0fa;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            color: #075985;
+        }
+
+        .explanation {
+            color: #2d3e50;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 10px;
+            margin-top: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2.8rem;
+            font-size: 0.75rem;
+            color: #62748c;
+            border-top: 1px solid #cbd5e180;
+            padding-top: 1.8rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .card-inner {
+                padding: 1rem;
+            }
+            .q-text {
+                font-size: 0.95rem;
+            }
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                border-radius: 28px;
+            }
+            .btn-group {
+                justify-content: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📖 名词性从句 · 随机闯关</h1>
+        <div class="sub">🎲 每次刷新 / 新页面 自动生成全新5题 | 点击「解答」查看答案+解析</div>
+    </div>
+
+    <div class="toolbar">
+        <div class="info-badge">✨ 随机题库 · 源自高考语法真题</div>
+        <div class="btn-group">
+            <button class="btn btn-outline" id="refreshBtn">🔄 随机换题</button>
+        </div>
+    </div>
+
+    <div id="questionsContainer" class="questions-list">
+        <!-- 动态渲染五道题 -->
+        <div style="text-align:center; padding: 3rem;">加载练习中...</div>
+    </div>
+    <div class="footer">
+        ⚡ 涵盖主语从句、宾语从句、表语从句、同位语从句 | 每题均含详解
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 从提供的文档中提取并构建完整题库 (基于word文档40个填空+5完成句子整合)
+    // 总共 45 道高质量题目 (单句语法填空40题 + 完成句子5题)
+    // 为了保证多样性，手动整理成对象数组 { stem, answer, explanation }
+    // --------------------------------------------------------------
+    const FULL_QUESTION_SET = [
+        // 1~40 依据原文件单句语法填空顺序
+        { stem: "Some users are concerned that online relationships may not be ______ they appear to be.", answer: "what", explanation: "考查表语从句。从句缺少表语，表示‘……的样子’，用连接代词what引导。" },
+        { stem: "It was 1960 ______ Goodall first arrived in Gombe, part of a group of three young naturalists.", answer: "when", explanation: "定语从句/强调句变体分析，此处先行词1960，定语从句缺少时间状语，用关系副词when。" },
+        { stem: "With her return, fans are filled with anticipation, thirsty to discover novel stories and cultural treasures ______ she will reveal on the platform.", answer: "what", explanation: "宾语从句，从句中缺少宾语（揭示的事物），用连接代词what。" },
+        { stem: "They feel that coming to China is similar to ______ Chinese people used to view traveling to Europe and US.", answer: "how", explanation: "介词to后宾语从句，缺少方式状语，how表示‘以……方式’。" },
+        { stem: "Static electricity is more common in the winter than in the summer. This is ______ the air is typically drier in the winter.", answer: "because", explanation: "表语从句，解释原因，because引导表语从句说明原因。" },
+        { stem: "Research shows that the fit between values affects ______ contribution they will make and ______ they will still be at the company two years after they join.", answer: "whether/if", explanation: "宾语从句并列，从句成分完整，表‘是否’用whether/if。" },
+        { stem: "British designer Emma Watson wondered ______ such a beautiful craft was not more widely known in the international fashion world.", answer: "why", explanation: "宾语从句，缺少原因状语，why表示‘为什么’。" },
+        { stem: "Scientists are still uncertain ______ climate change will accelerate the extinction of certain amphibian species.", answer: "whether/if", explanation: "宾语从句（形容词uncertain后），表示‘是否’，用whether/if。" },
+        { stem: "______ she managed to complete the marathon despite her recent injury was a testament to her extraordinary determination.", answer: "That", explanation: "主语从句，句子意思完整不缺成分，用that引导，置于句首。" },
+        { stem: "The key lies in ______ governments and corporations can collaborate effectively to reduce carbon emissions.", answer: "whether", explanation: "介词in后的宾语从句，表示‘是否’，只能用whether (if不可介词后)。" },
+        { stem: "______ is willing to take responsibility and lead the team will earn great respect from all of us.", answer: "Whoever", explanation: "主语从句，表示‘任何……的人’，whoever引导。" },
+        { stem: "There is growing concern among parents ______ their children might become overly dependent on digital devices.", answer: "that", explanation: "同位语从句解释concern内容，从句完整用that引导。" },
+        { stem: "We must take into consideration ______ the widespread use of social media influences teenagers' self-identity.", answer: "how", explanation: "宾语从句，缺少方式状语，how表示‘如何’影响。" },
+        { stem: "______ artificial intelligence will eventually surpass human intelligence remains a heated debate.", answer: "Whether", explanation: "主语从句，表示‘是否’，句首用Whether。" },
+        { stem: "It is a shining example of ______ can be achieved through technological innovation.", answer: "what", explanation: "of后宾语从句，从句缺主语，指事物用what。" },
+        { stem: "Through his painting, he began to explore ______ an artist could express innermost thoughts.", answer: "how", explanation: "宾语从句，缺少方式，how表示‘如何表达’。" },
+        { stem: "The US Supreme Court is expected to decide ______ TikTok can continue operating in the country.", answer: "whether/if", explanation: "宾语从句，表‘是否’，whether/if引导。" },
+        { stem: "The answer is to check that your analysis matches with the person ______ says and how they say it.", answer: "what", explanation: "宾语从句，says后缺宾语，表示‘所说的话’用what。" },
+        { stem: "______ has a vivid imagination might be convinced of the existence of powerful supervillains.", answer: "Whoever", explanation: "主语从句，表示‘任何有想象力的人’，whoever。" },
+        { stem: "Part of the reason Charles Dickens loved his own novel was ______ it was rather closely modeled on his own life.", answer: "that", explanation: "表语从句，主语为reason，表语从句只用that引导，无实义。" },
+        { stem: "That preserved historic village connected to downtown is ______ many office workers spend their weekends.", answer: "where", explanation: "表语从句，缺少地点状语，where表示‘……的地方’。" },
+        { stem: "As she worked, I was amazed. ______ surprised me most was how the hairstyle transformed my appearance.", answer: "What", explanation: "主语从句，缺主语表‘令我惊讶的事情’，what引导。" },
+        { stem: "Du described the cycles of nature ______ happen — the leaves come back, flowers bloom.", answer: "how", explanation: "宾语从句，描述方式，how表示‘如何发生’。" },
+        { stem: "At this point, it suddenly struck me ______ I was wasting my time.", answer: "that", explanation: "it形式主语，真正主语从句句意完整，that引导固定句型it strikes sb that..." },
+        { stem: "Do you know exactly ______ he lives? It seems that it's not far from here.", answer: "where", explanation: "宾语从句，缺少地点状语，where引导。" },
+        { stem: "______ one of the two he would like to take along is still unknown.", answer: "Which", explanation: "主语从句，表示‘哪一个’，which引导。" },
+        { stem: "I have no idea ______ this math problem can be solved. I haven't learned anything.", answer: "how", explanation: "同位语从句，解释idea内容，缺少方式状语，how表示‘如何解决’。" },
+        { stem: "The scientist suggested ______ we need to establish a committee of experts as soon as possible.", answer: "that", explanation: "宾语从句，suggest表示‘建议’时从句不缺成分，that引导。" },
+        { stem: "My dad read a brochure, so he decided to call and see ______ we could book a farmhouse.", answer: "if/whether", explanation: "宾语从句，表‘是否’，if/whether引导。" },
+        { stem: "I began slowly, which is ______ I recommend everyone aims for at the start.", answer: "what", explanation: "表语从句，从句中recommend后缺少宾语，what引导。" },
+        { stem: "The performer holds the belief ______ nothing is impossible to a willing heart.", answer: "that", explanation: "同位语从句，belief内容完整，that引导。" },
+        { stem: "The idea ______ spending more time outdoors can improve health has gained attraction.", answer: "that", explanation: "同位语从句，解释idea的具体内容，that引导。" },
+        { stem: "______ one should go to college is a good question for many high school graduates.", answer: "Why", explanation: "主语从句，表示‘为什么’，why引导。" },
+        { stem: "Can you tell me ______ there is a post office near here?", answer: "if/whether", explanation: "宾语从句，询问是否，if/whether引导。" },
+        { stem: "The problem is ______ can replace Peter to attend the ceremony.", answer: "who", explanation: "表语从句，从句缺少主语指人，who引导。" },
+        { stem: "The question ______ should do the work is being discussed at the meeting.", answer: "who", explanation: "同位语从句，解释question内容，缺主语指人用who。" },
+        { stem: "However, ______ impressed people most was his ongoing ability to fulfil his dreams.", answer: "what", explanation: "主语从句，缺主语表‘事情’，what引导。" },
+        { stem: "People often ask me how I know ______ is going on in the minds of my students.", answer: "what", explanation: "宾语从句，know后从句缺主语指事物，what。" },
+        { stem: "When they closed their offices, that was a sign ______ they cared no longer about Mr Wilson's presence.", answer: "that", explanation: "同位语从句，解释sign内容，that无实义。" },
+        { stem: "We also visit historic destinations. That is ______ we learn about important events in history.", answer: "how", explanation: "表语从句，表示方式，‘这就是我们……的方式’，how引导。" },
+        // ---------- 完成句子部分（5个，答案部分已整理，直接转为填空题模式）--------
+        { stem: "She felt very accomplished and began to reflect ______ (是什么帮助她完成这次跑步).", answer: "what had helped her to finish this run", explanation: "宾语从句，reflect后缺主语，what引导表示‘的事情’，时态过去完成时。" },
+        { stem: "He explained ______ (他是如何目睹那个陌生男子进入他们家的，以及他是如何被捕的).", answer: "how he had witnessed the strange man entering their house and how he was arrested", explanation: "并列宾语从句，how引导表示方式，注意witness sb doing及被动语态。" },
+        { stem: "Also, could I remind you ______ (提交截止日期是6月14日星期五)?", answer: "that the deadline for submission is this Friday, June 14th", explanation: "that引导宾语从句，陈述事实，注意日期的表达。" },
+        { stem: "He was crying and it appeared ______ (他似乎已经知道了真相).", answer: "as if/though he had known the truth", explanation: "表语从句/方式，as if/though引导，意为‘似乎’，虚拟或陈述语气皆可。" },
+        { stem: "______ (最重要的是) is ______ (我们下一步应该做什么) to promote students' interest.", answer: "What ; what", explanation: "主语从句what‘最重要的事’；表语从句what‘做什么’。" }
+    ];
+
+    // 随机种子函数：从一个数组中随机取N个不同索引 (Fisher-Yates 思想)
+    function getRandomQuestions(arr, count) {
+        if (count > arr.length) count = arr.length;
+        // 拷贝索引并打乱
+        const shuffled = [...arr];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        return shuffled.slice(0, count);
+    }
+
+    // 存储当前显示的问题列表 (对象数组)
+    let currentQuestions = [];
+
+    // 渲染题目到DOM
+    function renderQuestions(questions) {
+        const container = document.getElementById('questionsContainer');
+        if (!questions.length) {
+            container.innerHTML = '<div style="text-align:center; padding:2rem;">⚠️ 题库加载失败</div>';
+            return;
+        }
+        const html = questions.map((q, idx) => {
+            // 转义 stem 中可能出现的特殊字符, 但保留填空样式: 将填空标记统一用 <span class="blank-highlight">______</span> 渲染以便视觉
+            // 针对stem原本包含下划线的题目，我们进行优雅高亮: 将"______" 或 "___" 替换为下划线占位符
+            let displayStem = q.stem.replace(/_{3,}/g, '__________').replace(/__________/g, '<span class="blank-highlight">__________</span>');
+            // 有些题干里面不是用下划线, 但为了统一视觉效果可酌情, 但没必要破坏原有填空题风格, 直接展示即可。
+            // 另外针对完成句子类已经包含提示, 不改变原有展示
+            if (!displayStem.includes('blank-highlight')) {
+                // 如果没有任何填空高亮，但本身语法填空就是空, 以防万一，可将 '______' 高亮
+                displayStem = displayStem.replace(/______/g, '<span class="blank-highlight">______</span>');
+            }
+            return `
+                <div class="card" data-qidx="${idx}">
+                    <div class="card-inner">
+                        <div class="question-header">
+                            <span class="q-num">第 ${idx+1} 题</span>
+                            <div class="q-text">${displayStem}</div>
+                        </div>
+                        <div class="action-area">
+                            <button class="reveal-btn" data-idx="${idx}">
+                                📖 解答
+                            </button>
+                        </div>
+                        <div class="answer-box" id="answer-${idx}">
+                            <div class="answer-title">🔍 参考答案</div>
+                            <div class="answer-text">${escapeHtml(q.answer)}</div>
+                            <div class="explanation">💡 ${escapeHtml(q.explanation)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+        container.innerHTML = html;
+
+        // 绑定所有按钮的点击事件 (事件委托也可，但重新渲染后直接绑定)
+        const btns = document.querySelectorAll('.reveal-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idxAttr = btn.getAttribute('data-idx');
+                if (idxAttr !== null) {
+                    const answerDiv = document.getElementById(`answer-${idxAttr}`);
+                    if (answerDiv) {
+                        // 切换显示类
+                        answerDiv.classList.toggle('show');
+                        // 如果显示，可自动滚动到该区域 (可选)
+                        if (answerDiv.classList.contains('show')) {
+                            answerDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                    }
+                }
+            });
+        });
+    }
+
+    // 辅助转义HTML
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // 初始化/刷新: 随机5题
+    function loadRandomSet() {
+        // 取5道不同的题目
+        const randomItems = getRandomQuestions(FULL_QUESTION_SET, 5);
+        currentQuestions = randomItems;
+        renderQuestions(currentQuestions);
+    }
+
+    // 刷新页面效果 (点击换题按钮)
+    function refreshHandler() {
+        loadRandomSet();
+    }
+
+    // 页面首次加载时随机生成 (且保证每次不同, 依靠Math.random)
+    window.addEventListener('DOMContentLoaded', () => {
+        loadRandomSet();
+        const refreshBtn = document.getElementById('refreshBtn');
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', refreshHandler);
+        }
+    });
+</script>
+</body>
+</html>
